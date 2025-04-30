@@ -9,6 +9,29 @@
 
 ---
 
+## Table of Contents
+
+1. [Introduction](#introduction)  
+2. [Objectives](#objectives)  
+3. [Pre-Lab Preparation](#pre-lab-preparation)  
+4. [Equipment and Software](#equipment-and-software)  
+5. [Lab Procedure](#lab-procedure)  
+   - [Step 1: Understand A\* Search](#step-1-understand-a-search)  
+   - [Step 2: Set Up Your Workspace](#step-2-set-up-your-workspace)  
+   - [Step 3: Implement the A\* Algorithm](#step-3-implement-the-a-algorithm)  
+   - [Step 4: Execute the Path](#step-4-execute-the-path)  
+   - [Step 5: Testing and Verification](#step-5-testing-and-verification)  
+   - [Step 6: Experimentation and Enhancements](#step-6-experimentation-and-enhancements)  
+6. [Results and Observations](#results-and-observations)  
+7. [Submission Requirements](#submission-requirements)  
+8. [Analysis and Questions](#analysis-and-questions)  
+9. [Discussion Points](#discussion-points)  
+10. [Conclusion](#conclusion)  
+11. [References](#references)  
+12. [Appendix](#appendix)  
+
+---
+
 ## Introduction
 
 ### Overview
@@ -57,15 +80,15 @@ Implement the A\* algorithm to enable TurtleBot 4 to autonomously explore and ma
 
 ### Hardware
 
-- A computer running Ubuntu 22.04
+- A computer running Ubuntu 22.04  
   - Either the class VM or a lab desktop
 
 ### Software
 
-- ROS2 Humble
-- TurtleBot 4 packages
-- Python 3
-- NumPy
+- ROS2 Humble  
+- TurtleBot 4 packages  
+- Python 3  
+- NumPy  
 
 ---
 
@@ -75,17 +98,22 @@ Implement the A\* algorithm to enable TurtleBot 4 to autonomously explore and ma
 
 **Key Concepts:**
 
-- `g(n)` = cost from start to node `n`
-- `h(n)` = heuristic cost from node `n` to goal
+- `g(n)` = cost from start to node `n`  
+- `h(n)` = heuristic cost from node `n` to goal  
 - `f(n)` = `g(n) + h(n)`
 
-A good heuristic must be **admissible** (never overestimates) and ideally **consistent** (triangle inequality holds). You’ll likely use:
+A good heuristic must be:
+
+- **Admissible**: Never overestimates the true cost  
+- **Consistent**: Obeys the triangle inequality
+
+Common heuristics:
 
 - **Manhattan Distance:** `|x1 - x2| + |y1 - y2|`
 - **Euclidean Distance:** `sqrt((x1 - x2)² + (y1 - y2)²)`
 - **Diagonal Distance:** `max(|x1 - x2|, |y1 - y2|)`
 
-Review this [A\* pseudocode](#):
+#### A\* Pseudocode
 
 ```text
 function AStar(start, goal)
@@ -111,7 +139,7 @@ function AStar(start, goal)
 
 ### Step 2: Set Up Your Workspace
 
-Use a ROS2 Python package from a previous lab or create a new one. Make sure it includes:
+Create your ROS2 Python package:
 
 ```bash
 ros2 pkg create --build-type ament_python turtlebot4_astar --dependencies rclpy nav_msgs geometry_msgs
@@ -138,37 +166,32 @@ def map_callback(self, msg):
 
 #### 3.2 Node Responsibilities
 
-- Subscribe to `/map`
-- Identify frontiers
-- Compute optimal path to a frontier using A\*
-- Publish the path or sequentially send goals to the robot
+- Subscribe to `/map`  
+- Identify frontiers  
+- Compute optimal path using A\*  
+- Publish path or send goals to Nav2
 
-#### 3.3 Notes for A\* Integration
+#### 3.3 Implementation Tips
 
-- Represent map as a 2D numpy array
-- Convert world coordinates to grid indices and back
-- Use a priority queue (heapq or `queue.PriorityQueue`)
-- Skip cells where occupancy > 0 (occupied)
+- Use a 2D NumPy array to store occupancy grid  
+- Use a priority queue (`heapq` or `queue.PriorityQueue`)  
+- Convert between world coordinates and grid indices  
+- Skip cells with `occupancy > 0`
 
 ---
 
 ### Step 4: Execute the Path
 
-You may:
-
-- Publish a `nav_msgs/Path` message, or
-- Send sequential goals using `geometry_msgs/PoseStamped` to the Nav2 stack
-
-Example strategy:
+Option 1: Publish a `nav_msgs/Path`  
+Option 2: Send `PoseStamped` goals to Nav2:
 
 ```python
-# After computing optimal path as list of (x, y) cells
 for pose in path:
     goal_pose = PoseStamped()
     goal_pose.header.frame_id = "map"
     goal_pose.pose.position.x = pose[0]
     goal_pose.pose.position.y = pose[1]
-    ...
+    # Send to Nav2
 ```
 
 ---
@@ -182,7 +205,7 @@ r2humble
 ros2 launch turtlebot4_ignition_bringup ignition.launch.py world:=maze
 ```
 
-#### 5.2 Run SLAM + Navigation
+#### 5.2 SLAM + Navigation
 
 ```bash
 r2humble
@@ -210,12 +233,12 @@ ros2 run turtlebot4_astar astar_planner_node
 
 ### Step 6: Experimentation and Enhancements
 
-- Try different start and goal positions
-- Compare performance with different heuristics
-- Optional:
-  - Add node/path visualizations in RViz
-  - Implement path smoothing
-  - Add support for dynamic re-planning
+- Vary start and goal positions  
+- Compare heuristic types  
+- Add:
+  - RViz path visualization  
+  - Path smoothing  
+  - Dynamic re-planning  
 
 ---
 
@@ -223,64 +246,65 @@ ros2 run turtlebot4_astar astar_planner_node
 
 ### Expected Results
 
-- TurtleBot computes and follows an A\*-planned path
-- Obstacles are avoided based on occupancy data
-- Algorithm computes paths in reasonable time with acceptable path quality
+- TurtleBot follows a planned path using A\*  
+- Avoids obstacles  
+- Reasonable computation time and efficient paths  
 
 ### Data to Collect
 
-- Logs of nodes expanded, path length, computation time
-- Screenshots or videos of robot navigating
-- Plots of path overlayed on map (if applicable)
+- Path length, time taken, nodes expanded  
+- Screenshots or videos  
+- Optional: Plot paths on map  
 
 ---
 
 ## Submission Requirements
 
-- **Code**: Fully commented source code for your A\* planner
-- **Screenshots**: Images showing the robot following paths
-- **Write-Up**:
-  - Description of implementation
-  - Answers to analysis questions
-  - Performance evaluation
-- **Group Info**: Names and individual contributions
-- **GitLab Repo**: Include the URL in your PDF
+Submit the following as part of Homework 11:
 
-Submit these materials as part of Homework 11.
+- **Code**: Well-documented A\* planner Python script  
+- **Media**: Screenshots or videos of execution  
+- **Report**:  
+  - Implementation explanation  
+  - Answers to analysis questions  
+  - Performance summary  
+- **Group Details**: Name and contributions  
+- **Repository Link**: URL to your GitLab repo  
 
 ---
 
 ## Analysis and Questions
 
-1. **A\* Implementation**
-   - How did you implement A\* and integrate it into ROS2?
-   - What data structures did you use for open/closed sets?
-   - What heuristic did you choose and why?
+1. **A\* Implementation**  
+   - How did you implement and integrate A\* into ROS2?  
+   - What data structures did you use?  
 
-2. **Performance**
-   - How efficient was your planner in time and optimality?
-   - Any performance bottlenecks or unexpected behaviors?
+2. **Performance**  
+   - Was your planner efficient?  
+   - Any lag or bottlenecks?  
 
-3. **Challenges**
-   - How did you handle obstacles?
-   - What was hard about integrating with the TurtleBot 4 or Nav2?
+3. **Challenges**  
+   - How did you handle occupancy and integration with Nav2?  
 
-4. **Comparisons**
-   - How does A\* compare to other planners (e.g., Dijkstra, RRT)?
-   - When might A\* be a poor choice?
+4. **Comparisons**  
+   - When is A\* better or worse than Dijkstra or RRT?  
 
-5. **Extensions**
-   - How could you adapt A\* to handle dynamic obstacles?
-   - Describe a real-world system where A\* would be appropriate.
+5. **Extensions**  
+   - How would you handle dynamic environments?  
+   - Give an example where A\* is useful in the real world.
 
 ---
 
 ## Discussion Points
 
-A\* is optimal for static, grid-based environments with known maps, but real-world robotics presents challenges like map noise, sensor uncertainty, and moving obstacles.
+A\* is ideal for static, known maps. But real robots face:
+
+- Sensor noise  
+- Incomplete or dynamic maps  
+- Computational limits  
 
 **Discuss:**  
-What are the real-world limitations of A\* in robotic applications? How do map resolution and sensor data quality affect it? How could alternative planners overcome these?
+How do real-world conditions challenge A\*? What are strategies to adapt it? When should another planner be used?
 
 ---
 
@@ -288,24 +312,25 @@ What are the real-world limitations of A\* in robotic applications? How do map r
 
 ### Summary
 
-You implemented A\* search in a simulated robotics context using ROS2 and TurtleBot 4. You learned how to handle grid maps, use heuristics, and direct real-world behavior with a theoretical algorithm. This bridges algorithm design with practical robotic system control.
+You implemented A\* in a robotics context, interfacing ROS2, occupancy maps, and navigation goals. You connected theory with simulation to solve real path planning problems.
 
 ### Future Work
 
-Next steps could include:
-- Implementing Dijkstra, PRM, or RRT
-- Dynamic re-planning for moving obstacles
-- Integrating SLAM uncertainty into planning
-- Using learning-based approaches for costmaps or goal selection
+Next steps may include:
+
+- Implementing Dijkstra, PRM, or RRT  
+- Dynamic obstacle avoidance  
+- SLAM-aware path planning  
+- Learning-based decision making  
 
 ---
 
 ## References
 
-- [A* Search - Wikipedia](https://en.wikipedia.org/wiki/A*_search_algorithm)
-- [Red Blob Games - A* Visual Guide](https://www.redblobgames.com/pathfinding/a-star/introduction.html)
-- [ROS2 Navigation2 Documentation](https://docs.nav2.org/)
-- [TurtleBot 4 Documentation](https://turtlebot.github.io/turtlebot4-user-manual/)
+- [A\* Search - Wikipedia](https://en.wikipedia.org/wiki/A*_search_algorithm)  
+- [Red Blob Games - A\*](https://www.redblobgames.com/pathfinding/a-star/introduction.html)  
+- [ROS2 Navigation2 Documentation](https://docs.nav2.org/)  
+- [TurtleBot 4 Manual](https://turtlebot.github.io/turtlebot4-user-manual/)  
 - [ROS2 Humble Docs](https://docs.ros.org/en/humble/index.html)
 
 ---
@@ -316,7 +341,7 @@ Next steps could include:
 
 Refer to the [Intro to Robotics Reference Guide](https://gitlab.oit.duke.edu/introtorobotics/reference-guide/-/wikis/home) for help with:
 
-- ROS2 workspace and node setup
-- Launch file creation
-- Common git workflows
-- Debugging Gazebo, RViz, and bridge tools
+- ROS2 workspaces and packages  
+- Git workflows  
+- Debugging simulation  
+- Common launch tools and bridges  

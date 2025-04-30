@@ -11,16 +11,25 @@
 
 ## Table of Contents
 
-- [Introduction](#introduction)
-- [Objectives](#objectives)
-- [Pre-Lab Preparation](#pre-lab-preparation)
-- [Equipment and Software](#equipment-and-software)
-- [Lab Procedure](#lab-procedure)
-- [Results and Observations](#results-and-observations)
-- [Analysis and Questions](#analysis-and-questions)
-- [Conclusion](#conclusion)
-- [References](#references)
-- [Appendix](#appendix)
+1. [Introduction](#introduction)  
+2. [Objectives](#objectives)  
+3. [Pre-Lab Preparation](#pre-lab-preparation)  
+4. [Equipment and Software](#equipment-and-software)  
+5. [Lab Procedure](#lab-procedure)  
+   - [Step 1: Remove ROS 2 Iron Auto-Sourcing](#step-1-remove-ros-2-iron-auto-sourcing)  
+   - [Step 2: Add Environment Aliases](#step-2-add-environment-aliases)  
+   - [Step 3: Install ROS 2 Humble](#step-3-install-ros-2-humble)  
+   - [Step 4: Install TurtleBot 4 Packages](#step-4-install-turtlebot-4-packages)  
+   - [Step 5: Fix `scan_topic` in TurtleBot Config](#step-5-fix-scan_topic-in-turtlebot-config)  
+   - [SLAM Setup and Simulation](#slam-setup-and-simulation)  
+   - [Interactive SLAM Mapping](#interactive-slam-mapping)  
+   - [Navigation with Saved Map](#navigation-with-saved-map)  
+6. [Results and Observations](#results-and-observations)  
+7. [Submission Requirements](#submission-requirements)  
+8. [Analysis and Questions](#analysis-and-questions)  
+9. [Conclusion](#conclusion)  
+10. [References](#references)  
+11. [Appendix](#appendix)
 
 ---
 

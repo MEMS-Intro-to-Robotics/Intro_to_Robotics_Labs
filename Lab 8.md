@@ -9,6 +9,29 @@
 
 ---
 
+## Table of Contents
+
+1. [Introduction](#introduction)  
+2. [Objectives](#objectives)  
+3. [Pre-Lab Preparation](#pre-lab-preparation)  
+4. [Equipment and Software](#equipment-and-software)  
+5. [Lab Procedure](#lab-procedure)  
+   - [Step 1: Set Up a ROS2 Python Package](#step-1-set-up-a-ros2-python-package)  
+   - [Step 2: Write a Script to Navigate to a Point](#step-2-write-a-script-to-navigate-to-a-point)  
+   - [Step 3: Test the Script](#step-3-test-the-script)  
+   - [Step 4: Navigate to Random Points](#step-4-navigate-to-random-points)  
+   - [Step 5: Plan Your Exploration Strategy](#step-5-plan-your-exploration-strategy)  
+   - [Step 6: Implement Autonomous Exploration](#step-6-implement-autonomous-exploration)  
+6. [Results and Observations](#results-and-observations)  
+7. [Submission Requirements](#submission-requirements)  
+8. [Analysis and Questions](#analysis-and-questions)  
+9. [Discussion Points](#discussion-points)  
+10. [Conclusion](#conclusion)  
+11. [References](#references)  
+12. [Appendix](#appendix)  
+
+---
+
 ## Introduction
 
 ### Overview
