@@ -1,7 +1,7 @@
 # Lab 7: TurtleBot 4 Environmental Setup and Basic SLAM/Navigation
 
 **Instructor:** Dr. Siobhan Oca, PhD  
-**Staff Engineers:** Evan Kusa
+**Staff Engineer:** Evan Kusa
 **Date:** October 17, 2024  
 **Course:** *Introduction to Robotics and Automation | ECE 383/ME 555 Lab*  
 **Department:** Thomas Lord Department of Mechanical Engineering and Materials Science  
