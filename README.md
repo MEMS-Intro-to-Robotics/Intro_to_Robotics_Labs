@@ -1,93 +1,115 @@
-# Intro To Robotics Labs
+# Introduction to Robotics and Automation – Lab Series  
+ECE 383 / ME 555 | Duke University  
+Thomas Lord Department of Mechanical Engineering and Materials Science  
 
+**Instructor:** Dr. Siobhan Oca, PhD  
+**Staff Engineer:** Evan Kusa  
 
+---
 
-## Getting started
+## Overview
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+This repository contains a sequence of hands-on labs developed for Duke University's *Introduction to Robotics and Automation* course. The labs are structured to build foundational skills in ROS2, robot simulation, manipulation, and autonomous navigation using tools such as MoveIt2, Gazebo, and the TurtleBot 4 platform.
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+All labs are designed for Ubuntu 22.04 with ROS2 Iron or Humble, and use GitLab for version control and collaboration.
 
-## Add your files
+---
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+## Repository Structure
 
-```
-cd existing_repo
-git remote add origin https://gitlab.oit.duke.edu/introtorobotics/Intro_to_Robotics_Labs.git
-git branch -M main
-git push -uf origin main
-```
+Each lab is contained in a separate Markdown file and includes instructions, code snippets, analysis questions, and troubleshooting guides. Supplemental scripts and packages should be added under a `src/` directory and linked within each lab as needed.
 
-## Integrate with your tools
+---
 
-- [ ] [Set up project integrations](https://gitlab.oit.duke.edu/introtorobotics/Intro_to_Robotics_Labs/-/settings/integrations)
+## Prerequisites
 
-## Collaborate with your team
+- A Linux environment with Ubuntu 22.04 (VM or local)
+- ROS2 Iron Irwini and ROS2 Humble (as applicable)
+- Access to GitLab and a configured SSH key
+- Gazebo Fortress and TurtleBot 4 packages
+- Python 3.10+, Colcon build system
+- Basic Git command line proficiency
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+---
 
-## Test and Deploy
+## Lab Index
 
-Use the built-in continuous integration in GitLab.
+### Lab 1: VM and Git Setup with Scavenger Hunt
+- Set up your ROS2 virtual machine (VM)
+- Install ROS2 and configure Git
+- Complete a Git-based scavenger hunt to build familiarity with version control
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+### Lab 2: Introduction to ROS2
+- Complete the ROS2 Iron beginner tutorials
+- Understand ROS2 core concepts: nodes, topics, services, and parameters
+- Use `turtlesim` to demonstrate communication between nodes
 
-***
+### Lab 3: Exploring ROS2 Topics and Services
+- Use `turtlesim` to publish commands and spawn multiple turtles
+- Create scripts that automate turtle movement using topics and services
+- Visualize and test multi-turtle coordination
 
-# Editing this README
+### Lab 4: Writing Publisher and Subscriber Nodes in ROS2
+- Set up a ROS2 workspace and create custom Python nodes
+- Implement a publisher–intermediate–subscriber communication chain
+- Practice debugging and inspecting live node behavior
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+### Lab 5: URDF Creation for UR5e + Robotiq Gripper
+- Construct and visualize a complete URDF model of the UR5e with Robotiq 2F-85 gripper
+- Configure MoveIt using the Setup Assistant
+- Explore modular robot description techniques
 
-## Suggestions for a good README
+### Lab 6: Robotic Manipulation with MoveIt2 and Gazebo
+- Use MoveIt2 and pymoveit2 to plan and execute robotic pick-and-place tasks
+- Modify motion planning scripts for stacking colored blocks
+- Integrate gripper control and simulation testing in Gazebo
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+### Lab 7: TurtleBot 4 SLAM and Navigation Setup
+- Dual-install ROS2 Iron and Humble
+- Launch TurtleBot 4 in Gazebo with SLAM
+- Save and reuse maps for navigation tasks
 
-## Name
-Choose a self-explaining name for your project.
+### Lab 8: Autonomous Navigation with TurtleBot 4
+- Write ROS2 Python nodes to command navigation goals
+- Generate and execute random goals
+- Implement simple autonomous exploration strategies
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+### Lab 9: A* Path Planning in ROS2
+- Implement the A* algorithm for TurtleBot 4
+- Plan optimal paths based on occupancy grids
+- Evaluate and improve path planning performance in simulation
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+---
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+## How to Use
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+Each lab includes:
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+- **Instructions:** Step-by-step procedures
+- **Pre-Lab Questions:** To guide preparation
+- **Scripts:** Sample code (included in `scripts/` or `src/` as needed)
+- **Submission Requirements:** Clearly marked deliverables
+- **Troubleshooting:** Common errors and fixes
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+Be sure to follow all GitLab submission instructions in each lab and commit your work regularly.
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+---
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+## Recommended Resources
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+- [ROS2 Documentation (Iron & Humble)](https://docs.ros.org/)
+- [MoveIt2 Tutorials](https://moveit.picknik.ai/)
+- [TurtleBot 4 Documentation](https://turtlebot.github.io/turtlebot4-user-manual/)
+- [Gazebo Documentation](https://gazebosim.org/)
+- [GitLab Docs](https://docs.gitlab.com/)
+- [Intro to Robotics Reference Guide (Duke)](https://gitlab.oit.duke.edu/introtorobotics/reference-guide/-/wikis/home)
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+---
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+## Contact
 
-## License
-For open source projects, say how it is licensed.
+For technical support or lab issues, please contact:
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+- Dr. Siobhan Oca – *siobhan.oca@duke.edu*  
+- Evan Kusa – *evan.kusa@duke.edu*
+
