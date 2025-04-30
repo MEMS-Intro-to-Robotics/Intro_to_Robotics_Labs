@@ -304,7 +304,7 @@ Next steps could include:
 
 - [A* Search - Wikipedia](https://en.wikipedia.org/wiki/A*_search_algorithm)
 - [Red Blob Games - A* Visual Guide](https://www.redblobgames.com/pathfinding/a-star/introduction.html)
-- [ROS2 Navigation2 Documentation](https://navigation.ros.org/)
+- [ROS2 Navigation2 Documentation](https://docs.nav2.org/)
 - [TurtleBot 4 Documentation](https://turtlebot.github.io/turtlebot4-user-manual/)
 - [ROS2 Humble Docs](https://docs.ros.org/en/humble/index.html)
 
