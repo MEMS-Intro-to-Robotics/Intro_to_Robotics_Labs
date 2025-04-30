@@ -42,7 +42,7 @@ Implement the A\* algorithm to enable TurtleBot 4 to autonomously explore and ma
 
 - [A* Search Algorithm - Wikipedia](https://en.wikipedia.org/wiki/A*_search_algorithm)
 - [Introduction to A* - Red Blob Games](https://www.redblobgames.com/pathfinding/a-star/introduction.html)
-- [ROS2 Navigation2 Documentation](https://navigation.ros.org/)
+- [ROS2 Navigation2 Documentation](https://docs.nav2.org/)
 - [TurtleBot 4 Documentation](https://turtlebot.github.io/turtlebot4-user-manual/)
 
 ### Questions

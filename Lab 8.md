@@ -41,8 +41,8 @@ Program the TurtleBot 4 to autonomously navigate and explore a simulated environ
 
 ### Readings
 
-- [ROS2 Navigation Stack Documentation](https://navigation.ros.org/)
-- [Writing a Simple ROS2 Python Node](https://docs.ros.org/en/foxy/Tutorials/Intermediate/Writing-A-Simple-Py-Publisher-And-Subscriber.html)
+- [ROS2 Navigation Stack Documentation](https://docs.nav2.org/)
+- [Writing a Simple ROS2 Python Node](https://docs.ros.org/en/humble/Tutorials/Beginner-Client-Libraries/Writing-A-Simple-Py-Publisher-And-Subscriber.html)
 - [TurtleBot 4 Documentation](https://turtlebot.github.io/turtlebot4-user-manual/)
 - [Introduction to Autonomous Exploration Strategies](https://www.frontiersin.org/articles/10.3389/frobt.2020.00148/full)
 
@@ -381,9 +381,9 @@ You’ll continue developing more advanced robotic behaviors, including dynamic 
 
 ## References
 
-- [ROS2 Navigation Docs](https://navigation.ros.org/)
+- [ROS2 Navigation Docs](https://docs.nav2.org/)
 - [TurtleBot 4 User Manual](https://turtlebot.github.io/turtlebot4-user-manual/)
-- [SLAM Toolbox](https://navigation.ros.org/tutorials/docs/navigation2_with_slam.html)
+- [SLAM Toolbox](https://docs.nav2.org/tutorials/docs/navigation2_with_slam.html)
 
 ---
 
